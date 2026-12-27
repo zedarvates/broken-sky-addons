@@ -1,5 +1,13 @@
 # Broken Sky Add-ons
 
+[Wiki français](https://github.com/zedarvates/broken-sky-addons/wiki) · [Les cinq add-ons](docs/Modules.md) · [Guide illustré](docs/Guide.md) · [Historique des versions](docs/Versions.md)
+
+Ouvre **F1 → Addons → Check updates** pour consulter les versions disponibles. Les cinq configurations de la première publication sont en **1.0.0**. Cette capture montre le résultat de la vérification du catalogue public dans Unreal Engine 5.9.
+
+![Panneau F1 après vérification des cinq add-ons sur GitHub](docs/screenshots/live_github.png)
+
+## English guide
+
 Configuration packages for the standalone development panel **F1 → Addons**.
 
 | Package | Purpose |
