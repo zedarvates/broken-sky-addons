@@ -1,0 +1,62 @@
+{
+  "caldeira-dungeon": {
+    "1.0.0": {
+      "fr": {
+        "changes": "Donjon normal de 45 minutes sur le port 8765.",
+        "benefits": "Préparez la session et les règles à appliquer sur l’hôte."
+      },
+      "en": {
+        "changes": "Normal difficulty, 45 minutes and port 8765.",
+        "benefits": "Prepare the dungeon session and its host rules."
+      }
+    }
+  },
+  "p2p-trade": {
+    "1.0.0": {
+      "fr": {
+        "changes": "Portée de 6 m et délai de 60 s.",
+        "benefits": "Limitez la distance et la durée des échanges."
+      },
+      "en": {
+        "changes": "Trade range of 6 m and timeout of 60 s.",
+        "benefits": "Limit how far apart players can trade and how long they wait."
+      }
+    }
+  },
+  "compact-tracker": {
+    "1.0.0": {
+      "fr": {
+        "changes": "Trois quêtes affichées, avec un espacement de 2.",
+        "benefits": "Réduisez la place occupée par le suivi des quêtes."
+      },
+      "en": {
+        "changes": "Show three quests with a gap of two.",
+        "benefits": "Keep the quest tracker compact."
+      }
+    }
+  },
+  "west-field-respawn": {
+    "1.0.0": {
+      "fr": {
+        "changes": "Réapparition de cr_driftstone après 60 s.",
+        "benefits": "Ajustez le rythme des rencontres sur le serveur."
+      },
+      "en": {
+        "changes": "Set the cr_driftstone respawn delay to 60 s.",
+        "benefits": "Adjust encounter pacing on the server."
+      }
+    }
+  },
+  "jev-test-players": {
+    "1.0.0": {
+      "fr": {
+        "changes": "Deux bots, délai de 5 s et seuil de confiance de 85 %.",
+        "benefits": "Réglez la population et les réponses des bots sur l’hôte."
+      },
+      "en": {
+        "changes": "Two bots, 5 s timeout and 85% confidence threshold.",
+        "benefits": "Configure bot population and responses on the host."
+      }
+    }
+  }
+}

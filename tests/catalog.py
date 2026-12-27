@@ -15,7 +15,19 @@ RULES = {
     'jev-test-players': ('llm-test-players', dict(max_bots=(1,8),timeout_seconds=(1,30),confidence_threshold_pct=(50,99)))
 }
 
-def add(feed, obj):
+def validate_notes(notes):
+    if not isinstance(notes, dict) or set(notes) != {'fr', 'en'}:
+        raise ValueError('Provide French and English release notes')
+    for section in notes.values():
+        if not isinstance(section, dict) or set(section) != {'changes', 'benefits'}:
+            raise ValueError('Both changes and benefits are required')
+        for text in section.values():
+            if (not isinstance(text, str) or not text.strip() or len(text) > 100
+                    or not text.isprintable() or max(map(len, text.split())) > 32):
+                raise ValueError('Use short plain text for release notes')
+
+def add(feed, obj, notes):
+    validate_notes(notes)
     name, version = obj['id'], obj['version']
     slot, fields = RULES[name]
     if obj['slot'] != slot or obj['api'] != '>=1.0.0 <2.0.0' or obj.get('requires'):
@@ -38,26 +50,36 @@ def add(feed, obj):
     text = json.dumps(obj,sort_keys=True,separators=(',',':'),ensure_ascii=True)
     if version in versions or len(text)>16384 or len(versions)>=64:
         raise ValueError((name,version))
-    versions[version] = dict(content=text,sha256=hashlib.sha256(text.encode()).hexdigest())
+    versions[version] = dict(notes=notes,content=text,sha256=hashlib.sha256(text.encode()).hexdigest())
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
+    notes = json.loads((ROOT/'notes.json').read_text(encoding='utf-8'))
     packages = {}
     demo = {}
     for path in sorted((ROOT/'packages').glob('*.json')):
         obj = json.loads(path.read_text(encoding='utf-8'))
-        add(packages,obj)
+        entry = notes[obj['id']][obj['version']]
+        add(packages,obj,entry)
         if obj['version']=='1.0.0':
-            add(demo,obj)
+            add(demo,obj,entry)
             if obj['id']=='p2p-trade':
                 obj['version']='1.0.10'
                 obj['settings'].update(max_distance_m=8,timeout_seconds=90)
-                add(demo,obj)
+                add(demo,obj,{
+                    'fr': dict(changes='Portée par défaut de 6 à 8 m et délai de 60 à 90 s.',
+                               benefits='Plus de temps pour échanger. Votre portée personnalisée reste active.'),
+                    'en': dict(changes='Default range rises from 6 to 8 m and timeout from 60 to 90 s.',
+                               benefits='More time to trade. Your custom range stays in effect.')})
             elif obj['id']=='caldeira-dungeon':
                 obj['version']='1.1.0'
-                add(demo,obj)
+                add(demo,obj,{
+                    'fr': dict(changes='Version de démonstration. Les règles du donjon restent identiques.',
+                               benefits='Testez la mise à jour et la restauration sans modifier la difficulté.'),
+                    'en': dict(changes='Demo version. Dungeon rules stay the same.',
+                               benefits='Try updating and restoring without changing difficulty.')})
     for path,feed in [('catalog.json',packages),('tests/demo.json',demo)]:
         if set(feed)!=set(RULES) or any('1.0.0' not in rows for rows in feed.values()):
             raise ValueError('Missing base package')

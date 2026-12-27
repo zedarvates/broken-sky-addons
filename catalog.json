@@ -3,30 +3,80 @@
     "caldeira-dungeon": {
       "1.0.0": {
         "content": "{\"api\":\">=1.0.0 <2.0.0\",\"apply_mode\":\"next-start\",\"author\":\"Broken Sky / Ultimate Odycer\",\"authority\":\"any\",\"capabilities\":[\"dungeon.caldeira.v1\"],\"id\":\"caldeira-dungeon\",\"settings\":{\"difficulty\":\"normal\",\"enabled\":true,\"service_port\":8765,\"staff_pairing\":true,\"time_limit_minutes\":45},\"slot\":\"dungeon-caldeira\",\"target\":\"combined\",\"version\":\"1.0.0\"}",
+        "notes": {
+          "en": {
+            "benefits": "Prepare the dungeon session and its host rules.",
+            "changes": "Normal difficulty, 45 minutes and port 8765."
+          },
+          "fr": {
+            "benefits": "Pr\u00e9parez la session et les r\u00e8gles \u00e0 appliquer sur l\u2019h\u00f4te.",
+            "changes": "Donjon normal de 45 minutes sur le port 8765."
+          }
+        },
         "sha256": "13e5d535254e8f0bee073d94dbc5ff8fe9b0ef33a61f5a16fa1ec1350ad4cc91"
       }
     },
     "compact-tracker": {
       "1.0.0": {
         "content": "{\"api\":\">=1.0.0 <2.0.0\",\"author\":\"Example contributor\",\"id\":\"compact-tracker\",\"settings\":{\"gap\":2,\"max_quests\":3},\"slot\":\"quest-tracker\",\"version\":\"1.0.0\"}",
+        "notes": {
+          "en": {
+            "benefits": "Keep the quest tracker compact.",
+            "changes": "Show three quests with a gap of two."
+          },
+          "fr": {
+            "benefits": "R\u00e9duisez la place occup\u00e9e par le suivi des qu\u00eates.",
+            "changes": "Trois qu\u00eates affich\u00e9es, avec un espacement de 2."
+          }
+        },
         "sha256": "64afeee480da721ceada7f8c19ad4f0e3af1f62264ca243f0143dc427e4da64e"
       }
     },
     "jev-test-players": {
       "1.0.0": {
         "content": "{\"api\":\">=1.0.0 <2.0.0\",\"apply_mode\":\"next-start\",\"author\":\"Broken Sky / Ultimate Odycer\",\"authority\":\"any\",\"capabilities\":[\"bots.llm-player.v1\"],\"id\":\"jev-test-players\",\"settings\":{\"api_key_env\":\"TYPESAFE_API_KEY\",\"confidence_threshold_pct\":85,\"enabled\":true,\"endpoint_host\":\"api.typesafe.ai\",\"endpoint_path\":\"/v1/systemone\",\"max_bots\":2,\"model\":\"jev-latest\",\"provider\":\"jev-typesafe\",\"timeout_seconds\":5},\"slot\":\"llm-test-players\",\"target\":\"server\",\"version\":\"1.0.0\"}",
+        "notes": {
+          "en": {
+            "benefits": "Configure bot population and responses on the host.",
+            "changes": "Two bots, 5 s timeout and 85% confidence threshold."
+          },
+          "fr": {
+            "benefits": "R\u00e9glez la population et les r\u00e9ponses des bots sur l\u2019h\u00f4te.",
+            "changes": "Deux bots, d\u00e9lai de 5 s et seuil de confiance de 85 %."
+          }
+        },
         "sha256": "b6727c8090133d3b76f564a0bfe49f941c96569cddab0da4598d6350fe983079"
       }
     },
     "p2p-trade": {
       "1.0.0": {
         "content": "{\"api\":\">=1.0.0 <2.0.0\",\"apply_mode\":\"next-start\",\"author\":\"Broken Sky / Ultimate Odycer\",\"authority\":\"any\",\"capabilities\":[\"trade.p2p.v1\"],\"id\":\"p2p-trade\",\"settings\":{\"max_distance_m\":6,\"timeout_seconds\":60},\"slot\":\"uo-p2p-trade\",\"target\":\"combined\",\"version\":\"1.0.0\"}",
+        "notes": {
+          "en": {
+            "benefits": "Limit how far apart players can trade and how long they wait.",
+            "changes": "Trade range of 6 m and timeout of 60 s."
+          },
+          "fr": {
+            "benefits": "Limitez la distance et la dur\u00e9e des \u00e9changes.",
+            "changes": "Port\u00e9e de 6 m et d\u00e9lai de 60 s."
+          }
+        },
         "sha256": "7244a6ff61744f1dbf44304b0f764d13f6e7e2c4c097058b5f68c8f82d160daf"
       }
     },
     "west-field-respawn": {
       "1.0.0": {
         "content": "{\"api\":\">=1.0.0 <2.0.0\",\"apply_mode\":\"restart-required\",\"author\":\"Broken Sky / Ultimate Odycer\",\"authority\":\"uo\",\"capabilities\":[\"creatures.respawn.v1\"],\"id\":\"west-field-respawn\",\"settings\":{\"creature\":\"cr_driftstone\",\"respawn_seconds\":60},\"slot\":\"uo-creatures-respawn\",\"target\":\"server\",\"version\":\"1.0.0\"}",
+        "notes": {
+          "en": {
+            "benefits": "Adjust encounter pacing on the server.",
+            "changes": "Set the cr_driftstone respawn delay to 60 s."
+          },
+          "fr": {
+            "benefits": "Ajustez le rythme des rencontres sur le serveur.",
+            "changes": "R\u00e9apparition de cr_driftstone apr\u00e8s 60 s."
+          }
+        },
         "sha256": "37cda5ed1c81a4eb35aceb1fcc1cece08ed9c340b9682d8ff3e1f606fd5ef229"
       }
     }
