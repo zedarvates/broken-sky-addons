@@ -21,11 +21,16 @@ Après **Check updates**, deux lignes proposent une mise à jour. Pour les trait
 
 ![Deux mises à jour proposées pour Caldeira et P2P Trade](screenshots/github_available.png)
 
-### 2. Vérifier la liste avant de confirmer
+### 2. Lire les modifications et les apports
 
-**Cancel** laisse les deux configurations intactes. **Confirm** enregistre les paquets sélectionnés dans le profil local. Seules les configurations JSON sont concernées.
+Clique sur **Update** pour ouvrir la fiche de la version proposée. La rubrique **Modifications** décrit les changements. **Apports** explique ce que tu y gagnes. Les notes viennent du catalogue GitHub et suivent la langue du jeu en français et en anglais. Si les notes manquent, le panneau le signale.
 
-![Confirmation des passages à Caldeira 1.1.0 et P2P Trade 1.0.10](screenshots/github_confirm.png)
+Dans **Update all**, navigue avec **Prev** et **Suivant**. Le compteur indique la position dans le lot. Ici, la deuxième fiche présente P2P Trade 1.0.10.
+
+![Notes GitHub de P2P Trade en français avant confirmation du lot](screenshots/notes-fr.png)
+
+**Annuler** laisse les deux configurations intactes. **Confirm all (2)** installe les deux configurations du lot, même si tu ne consultes qu’une fiche. Pour en installer une seule, annule et clique sur **Update** dans la ligne correspondante.
+
 
 ### 3. Comprendre les valeurs conservées
 

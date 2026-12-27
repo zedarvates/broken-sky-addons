@@ -2,7 +2,7 @@
 
 ## 27 décembre 2026 · Documentation illustrée
 
-Ajout du wiki français, de sept captures Unreal et du guide de restauration. Les cinq paquets gardent leur numéro de version et leurs réglages.
+Le panneau affiche les modifications et les apports avant installation. Chaque version dispose de notes en français et en anglais. La navigation permet de lire chaque fiche avant de confirmer le lot. Le wiki illustre cette procédure et la restauration. Les cinq paquets gardent leur numéro de version et leurs réglages.
 
 ## 26 décembre 2026 · Première publication des cinq paquets 1.0.0
 
